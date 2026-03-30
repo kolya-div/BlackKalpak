@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="description" content="BlackKalpak — Toshkentdagi premium sartaroshxona. Online bron qiling." />
+  <title>BlackKalpak — Premium Barbershop</title>
+  <link rel="manifest" href="/static/manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/shared.css" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+
+<!-- ── LOADER ── -->
+<div id="loader" class="loader">
+  <div class="loader-inner">
+    <div class="loader-scissors">✂️</div>
+    <div class="loader-text">BlackKalpak</div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+  </div>
+</div>
+
+<!-- ── NAV ── -->
+<nav class="navbar" id="navbar">
+  <div class="nav-logo">
+    <span class="logo-scissors">✂</span>
+    <span class="logo-text">BlackKalpak</span>
+  </div>
+  <div class="nav-links">
+    <a href="#home" class="nav-link active">Bosh sahifa</a>
+    <a href="#services" class="nav-link">Xizmatlar</a>
+    <a href="#booking" class="nav-link">Bron</a>
+    <a href="#contact" class="nav-link">Kontakt</a>
+  </div>
+  <button class="nav-book-btn" onclick="scrollToBooking()">Bron qilish</button>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="home" class="hero">
+  <div class="hero-bg">
+    <div class="hero-gradient"></div>
+    <div class="hero-grid"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Toshkentdagi #1 Barbershop
+    </div>
+    <h1 class="hero-title">
+      <span class="title-line">Premium</span>
+      <span class="title-line orange">Sartaroshxona</span>
+      <span class="title-line">Tajribasi</span>
+    </h1>
+    <p class="hero-subtitle">
+      Har bir kesish — san'at asari. Professional ustalar,<br />
+      yuqori sifatli mahsulotlar, premium muhit.
+    </p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="scrollToBooking()">
+        <span>📅 Hozir Bron Qiling</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+      <button class="btn-outline" onclick="scrollToSection('services')">
+        <span>✂️ Xizmatlarni Ko'ring</span>
+      </button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num" data-target="2000">0</span>
+        <span class="stat-label">Mijoz</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num" data-target="5">0</span>
+        <span class="stat-label">Yil Tajriba</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num" data-target="3">0</span>
+        <span class="stat-label">Usta</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll-indicator">
+    <div class="scroll-mouse">
+      <div class="scroll-wheel"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section id="services" class="services-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Xizmatlarimiz</span>
+      <h2 class="section-title">Nimalar <span class="orange">Taklif Etamiz</span></h2>
+      <p class="section-desc">Har bir xizmat sizning qulayligingiz va ko'rinishingizni oshirish uchun mo'ljallangan</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card" data-service="Soch kesish" data-price="100000" data-duration="45" onclick="selectService(this)">
+        <div class="service-icon-wrap">
+          <div class="service-icon">✂️</div>
+          <div class="service-icon-bg"></div>
+        </div>
+        <div class="service-content">
+          <h3 class="service-name">Soch Kesish</h3>
+          <p class="service-desc">Klassik va zamonaviy uslublar. Sochingizni mukammal shaklga keltirish.</p>
+          <ul class="service-features">
+            <li>Yuvish + kesish + quritish</li>
+            <li>Uslub maslahat bepul</li>
+            <li>Premium mahsulotlar</li>
+          </ul>
+        </div>
+        <div class="service-footer">
+          <div class="service-price">
+            <span class="price-amount">100,000</span>
+            <span class="price-currency">so'm</span>
+          </div>
+          <div class="service-duration">⏱ 45 daq</div>
+        </div>
+        <div class="service-select-indicator">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+      </div>
+
+      <div class="service-card featured" data-service="Kompleks" data-price="150000" data-duration="60" onclick="selectService(this)">
+        <div class="featured-badge">🏆 Mashhur</div>
+        <div class="service-icon-wrap">
+          <div class="service-icon">💈</div>
+          <div class="service-icon-bg"></div>
+        </div>
+        <div class="service-content">
+          <h3 class="service-name">Kompleks</h3>
+          <p class="service-desc">To'liq xizmat — soch va saqol. Eng yaxshi tanlov!</p>
+          <ul class="service-features">
+            <li>Soch kesish + saqol olish</li>
+            <li>Yuz massaji</li>
+            <li>Premium uslub</li>
+          </ul>
+        </div>
+        <div class="service-footer">
+          <div class="service-price">
+            <span class="price-amount">150,000</span>
+            <span class="price-currency">so'm</span>
+          </div>
+          <div class="service-duration">⏱ 60 daq</div>
+        </div>
+        <div class="service-select-indicator">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+      </div>
+
+      <div class="service-card" data-service="Saqol olish" data-price="70000" data-duration="30" onclick="selectService(this)">
+        <div class="service-icon-wrap">
+          <div class="service-icon">🪒</div>
+          <div class="service-icon-bg"></div>
+        </div>
+        <div class="service-content">
+          <h3 class="service-name">Saqol Olish</h3>
+          <p class="service-desc">Aniq va mukammal saqol shakllantirish. Klassik ustra bilan.</p>
+          <ul class="service-features">
+            <li>Shakllantirish + pardozlash</li>
+            <li>Saqol moyi bepul</li>
+            <li>Issiq sochiq</li>
+          </ul>
+        </div>
+        <div class="service-footer">
+          <div class="service-price">
+            <span class="price-amount">70,000</span>
+            <span class="price-currency">so'm</span>
+          </div>
+          <div class="service-duration">⏱ 30 daq</div>
+        </div>
+        <div class="service-select-indicator">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── BOOKING FORM ── -->
+<section id="booking" class="booking-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Bron Qilish</span>
+      <h2 class="section-title">Vaqtingizni <span class="orange">Belgilang</span></h2>
+    </div>
+    <div class="booking-wrapper">
+      <div class="booking-left">
+        <div class="booking-info-card">
+          <h3>📍 Manzil</h3>
+          <p>Chilanzor tumani, XX ko'cha, 123<br />Toshkent, O'zbekiston</p>
+        </div>
+        <div class="booking-info-card">
+          <h3>⏰ Ish Vaqti</h3>
+          <p>Du–Ju: 09:00–21:00<br />Shanba: 09:00–19:00<br />Yakshanba: Dam olish</p>
+        </div>
+        <div class="booking-info-card">
+          <h3>📞 Telefon</h3>
+          <p>+998 90 123 45 67<br />+998 30 224 03 00</p>
+        </div>
+        <div class="selected-service-preview" id="selectedPreview" style="display:none">
+          <h3>✅ Tanlangan xizmat</h3>
+          <div class="preview-content">
+            <span id="previewName">—</span>
+            <span id="previewPrice">—</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="booking-form-card">
+        <form id="bookingForm" onsubmit="submitBooking(event)">
+          <!-- Step indicators -->
+          <div class="steps">
+            <div class="step active" id="step1-ind"><span>1</span><small>Xizmat</small></div>
+            <div class="step-line"></div>
+            <div class="step" id="step2-ind"><span>2</span><small>Ma'lumot</small></div>
+            <div class="step-line"></div>
+            <div class="step" id="step3-ind"><span>3</span><small>Vaqt</small></div>
+          </div>
+
+          <!-- Step 1: Service -->
+          <div class="form-step" id="formStep1">
+            <h3 class="step-title">Xizmat tanlang</h3>
+            <div class="service-selector">
+              <label class="service-option" data-service="Soch kesish" data-price="100000" data-duration="45">
+                <input type="radio" name="service" value="Soch kesish" />
+                <div class="option-content">
+                  <span class="option-icon">✂️</span>
+                  <div>
+                    <div class="option-name">Soch Kesish</div>
+                    <div class="option-meta">100,000 so'm · 45 daq</div>
+                  </div>
+                </div>
+              </label>
+              <label class="service-option" data-service="Kompleks" data-price="150000" data-duration="60">
+                <input type="radio" name="service" value="Kompleks" />
+                <div class="option-content">
+                  <span class="option-icon">💈</span>
+                  <div>
+                    <div class="option-name">Kompleks</div>
+                    <div class="option-meta">150,000 so'm · 60 daq</div>
+                  </div>
+                </div>
+              </label>
+              <label class="service-option" data-service="Saqol olish" data-price="70000" data-duration="30">
+                <input type="radio" name="service" value="Saqol olish" />
+                <div class="option-content">
+                  <span class="option-icon">🪒</span>
+                  <div>
+                    <div class="option-name">Saqol Olish</div>
+                    <div class="option-meta">70,000 so'm · 30 daq</div>
+                  </div>
+                </div>
+              </label>
+            </div>
+            <button type="button" class="btn-next" onclick="nextStep(2)">Davom etish →</button>
+          </div>
+
+          <!-- Step 2: Personal info -->
+          <div class="form-step hidden" id="formStep2">
+            <h3 class="step-title">Ma'lumotlaringiz</h3>
+            <div class="form-group">
+              <label class="form-label">👤 Ismingiz *</label>
+              <input type="text" id="nameInput" class="form-input" placeholder="Masalan: Jasur Karimov" required minlength="2" maxlength="100" />
+              <span class="field-error" id="nameError"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label">📞 Telefon *</label>
+              <input type="tel" id="phoneInput" class="form-input" placeholder="+998 90 123 45 67" required />
+              <span class="field-error" id="phoneError"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label">📝 Izoh (ixtiyoriy)</label>
+              <textarea id="notesInput" class="form-input form-textarea" placeholder="Xohishlaringiz, maxsus talab..."></textarea>
+            </div>
+            <div class="step-btns">
+              <button type="button" class="btn-back" onclick="prevStep(1)">← Orqaga</button>
+              <button type="button" class="btn-next" onclick="nextStep(3)">Davom etish →</button>
+            </div>
+          </div>
+
+          <!-- Step 3: Date/Time -->
+          <div class="form-step hidden" id="formStep3">
+            <h3 class="step-title">Vaqt tanlang</h3>
+            <div class="form-group">
+              <label class="form-label">📅 Sana *</label>
+              <input type="date" id="dateInput" class="form-input" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">🕐 Vaqt *</label>
+              <div class="time-slots" id="timeSlots">
+                <div class="time-loading">Sanani tanlang...</div>
+              </div>
+              <input type="hidden" id="timeInput" />
+            </div>
+
+            <div class="booking-summary" id="bookingSummary" style="display:none">
+              <h4>📋 Bron Ma'lumotlari</h4>
+              <div class="summary-row"><span>Xizmat:</span><span id="sumService">—</span></div>
+              <div class="summary-row"><span>Narx:</span><span id="sumPrice">—</span></div>
+              <div class="summary-row"><span>Vaqt:</span><span id="sumTime">—</span></div>
+              <div class="summary-row"><span>Ism:</span><span id="sumName">—</span></div>
+              <div class="summary-row"><span>Telefon:</span><span id="sumPhone">—</span></div>
+            </div>
+
+            <div class="step-btns">
+              <button type="button" class="btn-back" onclick="prevStep(2)">← Orqaga</button>
+              <button type="submit" class="btn-submit" id="submitBtn">
+                <span id="submitText">✅ Bron Qilish</span>
+                <div id="submitSpinner" class="spinner hidden"></div>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Success screen -->
+        <div class="success-screen hidden" id="successScreen">
+          <div class="success-animation">
+            <div class="success-circle">
+              <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#ff6b35" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+          </div>
+          <h3>🎉 Bron Qabul Qilindi!</h3>
+          <p id="successMessage">Tez orada siz bilan bog'lanamiz</p>
+          <div class="success-details" id="successDetails"></div>
+          <button class="btn-primary" onclick="resetForm()">Yangi Bron →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact" class="contact-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Kontakt</span>
+      <h2 class="section-title">Biz bilan <span class="orange">Bog'laning</span></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-icon">📍</div>
+        <h3>Manzil</h3>
+        <p>Chilanzor tumani<br />XX ko'cha, 123<br />Toshkent, O'zbekiston</p>
+        <a href="https://maps.google.com" target="_blank" class="contact-link">Xaritada ko'rish →</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">📞</div>
+        <h3>Telefon</h3>
+        <p>+998 90 123 45 67<br />+998 30 224 03 00</p>
+        <a href="tel:+998901234567" class="contact-link">Qo'ng'iroq qilish →</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">⏰</div>
+        <h3>Ish Vaqti</h3>
+        <p>Du–Ju: 09:00–21:00<br />Shanba: 09:00–19:00<br />Yakshanba: Dam olish</p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">📱</div>
+        <h3>Ijtimoiy Tarmoq</h3>
+        <p>Instagram, Telegram<br />@blackkalpak_uz</p>
+        <a href="https://t.me/blackkalpak_uz" target="_blank" class="contact-link">Telegram →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <span class="logo-scissors">✂</span>
+        <span class="logo-text">BlackKalpak</span>
+      </div>
+      <p class="footer-tagline">Premium barbershop tajribasi — har bir kesishda</p>
+      <p class="footer-copy">© 2024 BlackKalpak. Barcha huquqlar himoyalangan.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast notification -->
+<div id="toast" class="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

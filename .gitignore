@@ -1,0 +1,23 @@
+# BlackKalpak - Git ignore
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.env
+*.db
+*.sqlite3
+*.log
+.venv/
+venv/
+env/
+.DS_Store
+Thumbs.db
+*.egg-info/
+dist/
+build/
+.idea/
+.vscode/
+*.iml
+node_modules/
+.cache/

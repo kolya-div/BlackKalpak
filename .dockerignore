@@ -1,0 +1,13 @@
+# BlackKalpak - Docker ignore
+__pycache__/
+*.py[cod]
+*.pyo
+.env
+*.db
+*.sqlite
+.git/
+.gitignore
+node_modules/
+*.log
+.DS_Store
+Thumbs.db

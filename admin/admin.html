@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlackKalpak — Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+<!-- ── LOGIN SCREEN ── -->
+<div id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <div class="login-logo">
+      <span class="logo-scissors">✂</span>
+      <h1>BlackKalpak</h1>
+      <p>Admin Panel</p>
+    </div>
+    <form id="loginForm" onsubmit="doLogin(event)">
+      <div class="form-group">
+        <label>🔐 Parol</label>
+        <input type="password" id="adminPassword" class="form-input" placeholder="Admin parolini kiriting" required autofocus />
+      </div>
+      <button type="submit" class="btn-login" id="loginBtn">
+        <span id="loginText">Kirish →</span>
+        <div id="loginSpinner" class="spinner hidden"></div>
+      </button>
+      <p class="login-error hidden" id="loginError">❌ Parol noto'g'ri</p>
+    </form>
+  </div>
+</div>
+
+<!-- ── ADMIN APP ── -->
+<div id="adminApp" class="admin-app hidden">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-scissors">✂</span>
+      <span class="logo-text">BlackKalpak</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" onclick="showPage('dashboard', this)">
+        <span class="nav-icon">📊</span>
+        <span>Dashboard</span>
+      </a>
+      <a href="#" class="nav-item" onclick="showPage('bookings', this)">
+        <span class="nav-icon">📋</span>
+        <span>Bronlar</span>
+        <span class="nav-badge" id="pendingBadge">0</span>
+      </a>
+      <a href="#" class="nav-item" onclick="showPage('calendar', this)">
+        <span class="nav-icon">📅</span>
+        <span>Kalendar</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="realtime-indicator">
+        <span class="pulse-dot" id="pulseDot"></span>
+        <span id="realtimeText">Real-time</span>
+      </div>
+      <button class="btn-logout" onclick="doLogout()">Chiqish</button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="admin-main">
+    <!-- Header -->
+    <header class="admin-header">
+      <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+      <div class="header-title" id="headerTitle">Dashboard</div>
+      <div class="header-actions">
+        <div class="last-update">
+          Yangilandi: <span id="lastUpdateTime">—</span>
+        </div>
+        <button class="btn-refresh" onclick="manualRefresh()" title="Yangilash">🔄</button>
+      </div>
+    </header>
+
+    <!-- Dashboard Page -->
+    <div class="page active" id="dashboardPage">
+      <!-- Stats Cards -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-icon">📋</span>
+            <span class="stat-trend" id="trendTotal">—</span>
+          </div>
+          <div class="stat-value" id="statTotal">—</div>
+          <div class="stat-label">Jami Bronlar</div>
+        </div>
+        <div class="stat-card orange">
+          <div class="stat-header">
+            <span class="stat-icon">⏳</span>
+          </div>
+          <div class="stat-value" id="statPending">—</div>
+          <div class="stat-label">Kutayotgan</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-header">
+            <span class="stat-icon">✅</span>
+          </div>
+          <div class="stat-value" id="statConfirmed">—</div>
+          <div class="stat-label">Tasdiqlangan</div>
+        </div>
+        <div class="stat-card blue">
+          <div class="stat-header">
+            <span class="stat-icon">📅</span>
+          </div>
+          <div class="stat-value" id="statToday">—</div>
+          <div class="stat-label">Bugun</div>
+        </div>
+        <div class="stat-card gold">
+          <div class="stat-header">
+            <span class="stat-icon">💰</span>
+          </div>
+          <div class="stat-value" id="statRevenue">—</div>
+          <div class="stat-label">Daromad</div>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3>Bronlar Holati</h3>
+          <div id="statusChart" style="height:280px"></div>
+        </div>
+        <div class="chart-card">
+          <h3>Xizmatlar Taqsimoti</h3>
+          <div id="serviceChart" style="height:280px"></div>
+        </div>
+      </div>
+
+      <!-- Recent bookings -->
+      <div class="recent-card">
+        <div class="card-header">
+          <h3>So'nggi Bronlar</h3>
+          <button class="btn-sm" onclick="showPage('bookings', null)">Barchasini ko'rish →</button>
+        </div>
+        <div id="recentBookings" class="recent-list"></div>
+      </div>
+    </div>
+
+    <!-- Bookings Page -->
+    <div class="page hidden" id="bookingsPage">
+      <!-- Filters -->
+      <div class="filters-bar">
+        <div class="filter-group">
+          <input type="text" id="searchInput" class="filter-input" placeholder="🔍 Ism yoki tel qidirish..." oninput="filterBookings()" />
+        </div>
+        <div class="filter-group">
+          <select id="statusFilter" class="filter-select" onchange="filterBookings()">
+            <option value="">Barcha status</option>
+            <option value="pending">⏳ Kutayotgan</option>
+            <option value="confirmed">✅ Tasdiqlangan</option>
+            <option value="cancelled">❌ Bekor qilingan</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <input type="date" id="dateFilter" class="filter-input" onchange="filterBookings()" />
+        </div>
+        <div class="filter-group">
+          <select id="serviceFilter" class="filter-select" onchange="filterBookings()">
+            <option value="">Barcha xizmat</option>
+            <option value="Soch kesish">✂️ Soch kesish</option>
+            <option value="Saqol olish">🪒 Saqol olish</option>
+            <option value="Kompleks">💈 Kompleks</option>
+          </select>
+        </div>
+        <button class="btn-clear" onclick="clearFilters()">✕ Tozalash</button>
+      </div>
+
+      <!-- Table -->
+      <div class="table-card">
+        <div class="table-header">
+          <span id="bookingsCount">— ta bron</span>
+          <div class="table-actions">
+            <button class="btn-sm" onclick="exportCSV()">📥 Export CSV</button>
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table class="bookings-table" id="bookingsTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Ism</th>
+                <th>Telefon</th>
+                <th>Xizmat</th>
+                <th>Narx</th>
+                <th>Vaqt</th>
+                <th>Status</th>
+                <th>Amallar</th>
+              </tr>
+            </thead>
+            <tbody id="bookingsBody"></tbody>
+          </table>
+        </div>
+        <div id="tableEmpty" class="table-empty hidden">
+          <span>📭</span>
+          <p>Hech qanday bron topilmadi</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Calendar Page -->
+    <div class="page hidden" id="calendarPage">
+      <div class="calendar-card">
+        <h3>📅 Bugungi Jadval</h3>
+        <div id="calendarContent" class="calendar-timeline"></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ── BOOKING DETAIL MODAL ── -->
+<div class="modal-overlay hidden" id="modalOverlay" onclick="closeModal()">
+  <div class="modal-card" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h3 id="modalTitle">Bron #—</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-footer" id="modalFooter"></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast"></div>
+
+<script src="admin.js"></script>
+</body>
+</html>
